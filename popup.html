@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self';" />
+  <title>ChatGPT Ultimate Exporter Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body class="dark" id="app" role="application" aria-label="ChatGPT Ultimate Exporter Pro">
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════════════════════════ -->
+  <header id="popup-header" role="banner" aria-label="Extension header">
+    <div class="header-left">
+      <!-- Animated SVG logo -->
+      <div class="logo-wrap" aria-hidden="true">
+        <svg class="logo-svg" width="32" height="32" viewBox="0 0 32 32" fill="none"
+             xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ChatGPT Exporter logo">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00d4ff"/>
+              <stop offset="100%" stop-color="#0066ff"/>
+            </linearGradient>
+            <filter id="logoGlow">
+              <feGaussianBlur stdDeviation="1.5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Rounded square background -->
+          <rect width="32" height="32" rx="8" fill="url(#logoGrad)" opacity="0.15"/>
+          <!-- Export arrow icon -->
+          <path d="M8 10h10M8 16h8M8 22h6" stroke="url(#logoGrad)" stroke-width="2"
+                stroke-linecap="round" filter="url(#logoGlow)"/>
+          <path d="M20 13l4 3-4 3" stroke="url(#logoGrad)" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" filter="url(#logoGlow)"/>
+          <!-- Small download arrow -->
+          <path d="M22 20v4M20 22l2 2 2-2" stroke="url(#logoGrad)" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="header-title-wrap">
+        <h1 class="header-title">ChatGPT Exporter</h1>
+        <span class="header-subtitle">Ultimate Pro</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <!-- Version badge -->
+      <span class="version-badge" aria-label="Version 1.0.0">v1.0.0</span>
+
+      <!-- Theme toggle -->
+      <button id="btn-theme-toggle"
+              class="icon-btn"
+              type="button"
+              aria-label="Toggle light/dark theme"
+              title="Toggle theme">
+        <!-- Sun icon (shown in dark mode) -->
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"
+             aria-hidden="true">
+          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <!-- Moon icon (shown in light mode) -->
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+             aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       MAIN EXPORT PANEL
+  ═══════════════════════════════════════════════════════════════ -->
+  <main id="main-panel" role="main" aria-label="Export panel">
+
+    <!-- Status Bar -->
+    <div id="status-bar" role="status" aria-live="polite" aria-atomic="true">
+      <div class="status-dot" id="status-dot" aria-hidden="true"></div>
+      <span id="status-text" class="status-text">Checking page…</span>
+      <span id="status-badge" class="status-badge" aria-hidden="true"></span>
+    </div>
+
+    <!-- Format Selector -->
+    <section id="format-section" aria-labelledby="format-label">
+      <div class="section-label" id="format-label">Export Format</div>
+      <div id="format-grid" role="radiogroup" aria-label="Select export format">
+
+        <!-- HTML -->
+        <label class="format-card" data-format="html" tabindex="0" role="radio"
+               aria-checked="false" aria-label="HTML format">
+          <input type="radio" name="export-format" value="html" class="format-radio" />
+          <div class="format-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M4 4l1.5 16L12 22l6.5-2L20 4H4z" stroke="currentColor" stroke-width="1.8"
+                    stroke-linejoin="round"/>
+              <path d="M8 8h8l-.5 5-3.5 1L8.5 13l-.2-2h6.2" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="format-name">HTML</span>
+          <span class="format-desc">Styled page</span>
+        </label>
+
+        <!-- DOCX -->
+        <label class="format-card" data-format="docx" tabindex="0" role="radio"
+               aria-checked="false" aria-label="DOCX format">
+          <input type="radio" name="export-format" value="docx" class="format-radio" />
+          <div class="format-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"
+                    stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M14 2v6h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M8 13h2l1 3 1-3h2" stroke="currentColor" stroke-width="1.4"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="format-name">DOCX</span>
+          <span class="format-desc">Word doc</span>
+        </label>
+
+      </div><!-- /#format-grid -->
+    </section>
+
+    <!-- Export Controls -->
+    <div id="export-controls" role="group" aria-label="Export controls">
+      <button id="btn-export"
+              type="button"
+              class="btn-primary"
+              aria-label="Export conversation in selected format">
+        <span class="btn-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round"/>
+            <polyline points="7 10 12 15 17 10" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="btn-label">Export Conversation</span>
+        <span class="btn-shimmer" aria-hidden="true"></span>
+      </button>
+
+      <div class="export-secondary-btns">
+        <button id="btn-cancel"
+                type="button"
+                class="btn-secondary btn-danger"
+                hidden
+                aria-label="Cancel current export">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round"/>
+            <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round"/>
+          </svg>
+          Cancel
+        </button>
+
+        <button id="btn-resume"
+                type="button"
+                class="btn-secondary btn-accent"
+                hidden
+                aria-label="Resume interrupted export">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3" stroke="currentColor" stroke-width="2"
+                     stroke-linejoin="round"/>
+          </svg>
+          Resume
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress Section -->
+    <div id="progress-section"
+         hidden
+         role="region"
+         aria-label="Export progress"
+         aria-live="polite">
+      <div id="progress-bar-container"
+           role="progressbar"
+           aria-valuemin="0"
+           aria-valuemax="100"
+           aria-valuenow="0"
+           aria-label="Export progress">
+        <div id="progress-bar"></div>
+        <div id="progress-glow" aria-hidden="true"></div>
+      </div>
+      <div id="progress-stats" aria-atomic="true">
+        <span id="progress-text" class="stat-value">0%</span>
+        <span id="progress-etr" class="stat-label" aria-label="Estimated time remaining">--</span>
+        <span id="progress-messages" class="stat-label" aria-label="Messages processed">0 messages</span>
+      </div>
+    </div>
+
+    <!-- Log Console -->
+    <div id="log-section" role="region" aria-label="Status log">
+      <button id="log-header"
+              type="button"
+              class="log-toggle-btn"
+              aria-expanded="true"
+              aria-controls="log-console">
+        <span class="log-title">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+            <line x1="7" y1="8" x2="17" y2="8" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round"/>
+            <line x1="7" y1="12" x2="17" y2="12" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round"/>
+            <line x1="7" y1="16" x2="12" y2="16" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round"/>
+          </svg>
+          Status Log
+        </span>
+        <span id="log-toggle" class="log-caret" aria-hidden="true">&#9660;</span>
+      </button>
+      <div id="log-console"
+           role="log"
+           aria-label="Export status messages"
+           aria-live="polite"
+           aria-relevant="additions">
+        <!-- Log entries injected by popup.js -->
+      </div>
+      <button id="btn-clear-log"
+              type="button"
+              class="btn-clear-log"
+              aria-label="Clear status log">
+        Clear
+      </button>
+    </div>
+
+  </main><!-- /#main-panel -->
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SETTINGS PANEL
+  ═══════════════════════════════════════════════════════════════ -->
+  <div id="settings-panel"
+       hidden
+       role="region"
+       aria-label="Settings panel"
+       aria-labelledby="settings-heading">
+
+    <h2 id="settings-heading" class="settings-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Settings
+    </h2>
+
+    <div id="settings-grid" role="group" aria-label="Export settings">
+
+      <!-- PDF Quality -->
+      <div class="setting-row">
+        <label class="setting-label" for="set-pdf-quality">PDF Quality</label>
+        <div class="setting-control">
+          <input type="range" id="set-pdf-quality" name="pdfQuality"
+                 min="1" max="3" step="1" value="2"
+                 aria-valuemin="1" aria-valuemax="3" aria-valuenow="2"
+                 aria-label="PDF quality level" />
+          <span class="range-value" id="set-pdf-quality-val" aria-live="polite">High</span>
+        </div>
+      </div>
+
+      <!-- Scroll Speed -->
+      <div class="setting-row">
+        <label class="setting-label" for="set-scroll-speed">Scroll Speed (ms)</label>
+        <div class="setting-control">
+          <input type="number" id="set-scroll-speed" name="scrollSpeed"
+                 min="50" max="2000" step="50" value="300"
+                 aria-label="Scroll speed in milliseconds" />
+        </div>
+      </div>
+
+      <!-- Image Quality -->
+      <div class="setting-row">
+        <label class="setting-label" for="set-image-quality">Image Quality</label>
+        <div class="setting-control">
+          <input type="range" id="set-image-quality" name="imageQuality"
+                 min="0.5" max="1" step="0.05" value="0.92"
+                 aria-valuemin="0.5" aria-valuemax="1" aria-valuenow="0.92"
+                 aria-label="Image compression quality" />
+          <span class="range-value" id="set-image-quality-val" aria-live="polite">92%</span>
+        </div>
+      </div>
+
+      <!-- Filename Template -->
+      <div class="setting-row setting-row--full">
+        <label class="setting-label" for="set-filename-template">
+          Filename Template
+          <span class="setting-hint" aria-label="Variables: title, date, time, format"
+                title="Available variables: {title} {date} {time} {format}">ⓘ</span>
+        </label>
+        <div class="setting-control">
+          <input type="text" id="set-filename-template" name="filenameTemplate"
+                 value="{title}_{date}"
+                 placeholder="{title}_{date}"
+                 aria-label="Filename template with variables" />
+        </div>
+      </div>
+
+      <!-- Toggle: Auto Save -->
+      <div class="setting-row">
+        <label class="setting-label" for="set-auto-save">Auto Save</label>
+        <div class="setting-control">
+          <label class="toggle" aria-label="Enable auto save">
+            <input type="checkbox" id="set-auto-save" name="autoSave" role="switch"
+                   aria-checked="false" />
+            <span class="toggle-track" aria-hidden="true">
+              <span class="toggle-thumb"></span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Toggle: Compression -->
+      <div class="setting-row">
+        <label class="setting-label" for="set-compression">Compression</label>
+        <div class="setting-control">
+          <label class="toggle" aria-label="Enable ZIP compression">
+            <input type="checkbox" id="set-compression" name="compression"
+                   role="switch" aria-checked="true" checked />
+            <span class="toggle-track" aria-hidden="true">
+              <span class="toggle-thumb"></span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Toggle: Syntax Highlighting -->
+      <div class="setting-row">
+        <label class="setting-label" for="set-syntax-highlighting">Syntax Highlight</label>
+        <div class="setting-control">
+          <label class="toggle" aria-label="Enable code syntax highlighting">
+            <input type="checkbox" id="set-syntax-highlighting" name="syntaxHighlighting"
+                   role="switch" aria-checked="true" checked />
+            <span class="toggle-track" aria-hidden="true">
+              <span class="toggle-thumb"></span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Toggle: Embed Images -->
+      <div class="setting-row">
+        <label class="setting-label" for="set-embed-images">Embed Images</label>
+        <div class="setting-control">
+          <label class="toggle" aria-label="Embed images as base64 in exports">
+            <input type="checkbox" id="set-embed-images" name="embedImages"
+                   role="switch" aria-checked="true" checked />
+            <span class="toggle-track" aria-hidden="true">
+              <span class="toggle-thumb"></span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Toggle: Include Timestamps -->
+      <div class="setting-row">
+        <label class="setting-label" for="set-include-timestamps">Timestamps</label>
+        <div class="setting-control">
+          <label class="toggle" aria-label="Include message timestamps in exports">
+            <input type="checkbox" id="set-include-timestamps" name="includeTimestamps"
+                   role="switch" aria-checked="true" checked />
+            <span class="toggle-track" aria-hidden="true">
+              <span class="toggle-thumb"></span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+    </div><!-- /#settings-grid -->
+
+    <div class="settings-actions" role="group" aria-label="Settings actions">
+      <button id="btn-save-settings"
+              type="button"
+              class="btn-primary btn-sm"
+              aria-label="Save settings">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"
+                stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <polyline points="17 21 17 13 7 13 7 21" stroke="currentColor" stroke-width="2"
+                    stroke-linejoin="round"/>
+          <polyline points="7 3 7 8 15 8" stroke="currentColor" stroke-width="2"
+                    stroke-linejoin="round"/>
+        </svg>
+        Save Settings
+      </button>
+
+      <button id="btn-reset-settings"
+              type="button"
+              class="btn-secondary"
+              aria-label="Reset settings to defaults">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <polyline points="1 4 1 10 7 10" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3.51 15a9 9 0 102.13-9.36L1 10" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Reset to Defaults
+      </button>
+    </div>
+
+    <!-- Settings save feedback -->
+    <div id="settings-feedback"
+         class="settings-feedback"
+         role="status"
+         aria-live="polite"
+         aria-atomic="true"
+         hidden>
+    </div>
+
+  </div><!-- /#settings-panel -->
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       ABOUT PANEL
+  ═══════════════════════════════════════════════════════════════ -->
+  <div id="about-panel"
+       hidden
+       role="region"
+       aria-label="About panel"
+       aria-labelledby="about-heading">
+    <div class="about-content">
+      <div class="about-logo-wrap" aria-hidden="true">
+        <svg width="64" height="64" viewBox="0 0 32 32" fill="none">
+          <defs>
+            <linearGradient id="aboutGrad" x1="0" y1="0" x2="32" y2="32"
+                            gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00d4ff"/>
+              <stop offset="100%" stop-color="#0066ff"/>
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="8" fill="url(#aboutGrad)" opacity="0.2"/>
+          <path d="M8 10h10M8 16h8M8 22h6" stroke="url(#aboutGrad)" stroke-width="2"
+                stroke-linecap="round"/>
+          <path d="M20 13l4 3-4 3" stroke="url(#aboutGrad)" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 id="about-heading" class="about-title">ChatGPT Ultimate Exporter Pro</h2>
+      <p class="about-version">Version 1.0.0</p>
+      <p class="about-desc">
+        Export your ChatGPT conversations in any format — HTML, PDF, Markdown, DOCX, JSON, or ZIP.
+        Supports images, code highlighting, and custom filename templates.
+      </p>
+      <div class="about-formats" aria-label="Supported export formats">
+        <span class="about-tag">HTML</span>
+        <span class="about-tag">PDF</span>
+        <span class="about-tag">Markdown</span>
+        <span class="about-tag">DOCX</span>
+        <span class="about-tag">JSON</span>
+        <span class="about-tag">ZIP</span>
+      </div>
+      <ul class="about-features" aria-label="Feature list">
+        <li>&#10003; CORS-safe image embedding</li>
+        <li>&#10003; Resumable exports</li>
+        <li>&#10003; Syntax highlighted code blocks</li>
+        <li>&#10003; Custom filename templates</li>
+        <li>&#10003; Light &amp; dark theme</li>
+      </ul>
+    </div>
+  </div><!-- /#about-panel -->
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       FOOTER NAV
+  ═══════════════════════════════════════════════════════════════ -->
+  <footer id="popup-footer" role="navigation" aria-label="Panel navigation">
+    <div class="nav-pill-container" role="tablist" aria-label="Main navigation">
+
+      <button id="nav-export"
+              type="button"
+              class="nav-btn active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="main-panel"
+              aria-label="Export panel">
+        <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             aria-hidden="true">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round"/>
+          <polyline points="7 10 12 15 17 10" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round"/>
+        </svg>
+        <span class="nav-label">Export</span>
+      </button>
+
+      <button id="nav-settings"
+              type="button"
+              class="nav-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="settings-panel"
+              aria-label="Settings panel">
+        <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             aria-hidden="true">
+          <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+          <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"
+                stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span class="nav-label">Settings</span>
+      </button>
+
+      <button id="nav-about"
+              type="button"
+              class="nav-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="about-panel"
+              aria-label="About panel">
+        <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             aria-hidden="true">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+          <line x1="12" y1="8" x2="12" y2="12" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round"/>
+          <line x1="12" y1="16" x2="12.01" y2="16" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round"/>
+        </svg>
+        <span class="nav-label">About</span>
+      </button>
+
+    </div>
+    <!-- Active pill indicator (moved by JS) -->
+    <span class="nav-active-pill" aria-hidden="true"></span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT Ultimate Exporter Pro",
+  "version": "1.0.0",
+  "description": "Export any ChatGPT conversation to HTML, PDF, Markdown, DOCX, JSON or ZIP",
+
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "downloads",
+    "tabs"
+  ],
+
+  "host_permissions": [
+    "https://chat.openai.com/*",
+    "https://chatgpt.com/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ChatGPT Ultimate Exporter Pro",
+    "default_icon": {
+      "16": "icons/icon16.svg",
+      "48": "icons/icon48.svg",
+      "128": "icons/icon128.svg"
+    }
+  },
+
+  "icons": {
+    "16": "icons/icon16.svg",
+    "48": "icons/icon48.svg",
+    "128": "icons/icon128.svg"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "inject.js",
+        "utils/logger.js",
+        "utils/settings.js",
+        "utils/domParser.js",
+        "utils/formatter.js",
+        "utils/fileUtils.js",
+        "utils/scrollManager.js",
+        "utils/exportUtils.js",
+        "utils/progressTracker.js",
+        "utils/retryHandler.js",
+        "utils/imageProcessor.js",
+        "utils/markdownConverter.js",
+        "utils/htmlBuilder.js",
+        "utils/pdfGenerator.js",
+        "utils/docxGenerator.js",
+        "utils/zipBuilder.js",
+        "utils/jsonExporter.js",
+        "utils/templateEngine.js",
+        "utils/metadataExtractor.js",
+        "utils/codeHighlighter.js"
+      ],
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*"
+      ]
+    }
+  ],
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://chat.openai.com https://chatgpt.com blob: data:;"
+  },
+
+  "minimum_chrome_version": "116"
+}

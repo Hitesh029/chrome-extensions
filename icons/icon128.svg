@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a1a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a0a2e;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7b2fff;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.1" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0.03" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softShadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#00d4ff" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="128" height="128" rx="22" fill="url(#bgGrad)"/>
+
+  <!-- Subtle grid lines -->
+  <line x1="0" y1="42" x2="128" y2="42" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+  <line x1="0" y1="85" x2="128" y2="85" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+  <line x1="42" y1="0" x2="42" y2="128" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+  <line x1="85" y1="0" x2="85" y2="128" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+
+  <!-- Main card (document) -->
+  <rect x="22" y="18" width="70" height="85" rx="8" fill="url(#cardGrad)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+
+  <!-- Document lines -->
+  <rect x="32" y="32" width="40" height="3" rx="1.5" fill="url(#accentGrad)" opacity="0.9" filter="url(#glow)"/>
+  <rect x="32" y="42" width="50" height="2.5" rx="1.25" fill="rgba(255,255,255,0.5)"/>
+  <rect x="32" y="50" width="45" height="2.5" rx="1.25" fill="rgba(255,255,255,0.4)"/>
+  <rect x="32" y="58" width="48" height="2.5" rx="1.25" fill="rgba(255,255,255,0.4)"/>
+
+  <!-- Code block -->
+  <rect x="32" y="66" width="50" height="16" rx="3" fill="rgba(0,212,255,0.08)" stroke="rgba(0,212,255,0.2)" stroke-width="0.5"/>
+  <rect x="36" y="71" width="30" height="2" rx="1" fill="rgba(0,212,255,0.6)"/>
+  <rect x="36" y="77" width="38" height="2" rx="1" fill="rgba(123,47,255,0.6)"/>
+
+  <rect x="32" y="89" width="35" height="2.5" rx="1.25" fill="rgba(255,255,255,0.3)"/>
+
+  <!-- Export arrow button (circular) -->
+  <circle cx="94" cy="94" r="20" fill="url(#accentGrad)" filter="url(#softShadow)"/>
+  <circle cx="94" cy="94" r="18" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+
+  <!-- Arrow icon -->
+  <path d="M87 97 L94 88 L101 97" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="94" y1="88" x2="94" y2="101" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="88" y1="101" x2="100" y2="101" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Corner accent dots -->
+  <circle cx="22" cy="18" r="2" fill="url(#accentGrad)" opacity="0.5"/>
+  <circle cx="92" cy="18" r="2" fill="url(#accentGrad)" opacity="0.5"/>
+</svg>

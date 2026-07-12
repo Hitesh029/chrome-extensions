@@ -1,0 +1,31 @@
+{
+  "env": {
+    "browser": true,
+    "es2023": true,
+    "node": true,
+    "webextensions": true
+  },
+  "extends": ["eslint:recommended"],
+  "parserOptions": {
+    "ecmaVersion": 2023,
+    "sourceType": "module"
+  },
+  "rules": {
+    "no-console": "warn",
+    "prefer-const": "error",
+    "no-var": "error",
+    "eqeqeq": ["error", "always"],
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
+    "curly": ["error", "all"],
+    "no-throw-literal": "error",
+    "no-return-await": "error",
+    "prefer-template": "error",
+    "object-shorthand": "error",
+    "arrow-body-style": ["error", "as-needed"],
+    "no-param-reassign": ["warn", { "props": false }]
+  },
+  "globals": {
+    "chrome": "readonly",
+    "ChatGPTExtractor": "readonly"
+  }
+}
